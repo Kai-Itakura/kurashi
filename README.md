@@ -40,7 +40,7 @@ kurashi/
 ## 開発の進め方
 
 - モノレポ。UI もこのリポジトリに入れる
-- コーディングエージェントは Claude Code + [pstack](https://github.com/michael-denyer/pstack-claude)。エージェント向けのルールは [CLAUDE.md](CLAUDE.md)
+- コーディングエージェントは Claude Code + [pstack](https://github.com/Kai-Itakura/plugins)。エージェント向けのルールは [CLAUDE.md](CLAUDE.md)
 - 変更は worktree → PR → CI → main マージの流れ
 - デプロイは GitOps（Argo CD または Flux）。CI はイメージのビルドとマニフェストのタグ更新まで
 
