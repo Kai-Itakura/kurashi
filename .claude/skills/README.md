@@ -1,6 +1,6 @@
 # このディレクトリのスキル
 
-日本語の文章を書くためのスキル。pstack から**コピー**して置いている。
+日本語の文章を書くためのスキル。pstack の日本語版プラグイン `pstack-ja` から**コピー**して置いている。
 プロジェクトのスキルなので、このリポジトリのセッションで自動的に読まれる
 （クラウドのセッションも含む。clone の一部として入る）。
 
@@ -12,16 +12,17 @@
 
 ## 出どころ
 
-- リポジトリ：`Kai-Itakura/plugins`（`cursor/plugins` のフォーク。マーケットプレイス名 `kai-plugins`）
-- 取得元のパス：`harness/pstack/claude-code/skills/<name>/SKILL.md`
-- コピー時のコミット：`ea37c6b2a9028cf18986b6478174f845c05a6e0d`（2026-12-10）
+- リポジトリ：`Kai-Itakura/plugins`（マーケットプレイス名 `kai-plugins`）
+- プラグイン：`pstack-ja`（pstack 本体とは別。本体は本家 `cursor/plugins` から入れる）
+- 取得元のパス：`pstack-ja/skills/<name>/SKILL.md`
+- コピー時のコミット：`14871ef2ec04bc467a836b11b5977e259965d463`（2026-12-15）
 
 SKILL.md は一字も変えていない。上流を取り込むときは、同じパスから上書きして差分を見る。
 
 ```sh
 # 更新の取り込み（PLUGINS は Kai-Itakura/plugins の clone 先）
 for s in unslop-ja technical-writing-ja bro-ja; do
-  cp "$PLUGINS/harness/pstack/claude-code/skills/$s/SKILL.md" ".claude/skills/$s/SKILL.md"
+  cp "$PLUGINS/pstack-ja/skills/$s/SKILL.md" ".claude/skills/$s/SKILL.md"
 done
 ```
 
@@ -30,17 +31,19 @@ done
 ## 自動では更新されない
 
 コピーなので、上流が変わっても追従しない。手で取り込む。
-お手元の PC で `/plugin install pstack@kai-plugins` を使う場合は
-`claude plugin update pstack@kai-plugins` で更新できるが、
+お手元の PC で `claude plugin install pstack-ja@kai-plugins` を使う場合は
+`claude plugin update pstack-ja@kai-plugins` で更新できるが、
 `kai-plugins` は第三者のマーケットプレイスなので自動更新は既定でオフ。
 
-## 入れていないスキル
+## pstack 本体は入れていない
 
-コピーした3つは、pstack の英語版スキルを参照する行を含む。参照先はこのリポジトリには入れていない。
+`unslop-ja` と `technical-writing-ja` の本文は、英語版スキルを `/pstack:unslop`、
+`/pstack:technical-writing` という名前で参照している。これは pstack 本体のスキルで、
+このリポジトリには入れていない。日本語の文章を書く分には、この3つだけで足りる。
 
-- `unslop-ja`：英語の文章を直すときの `../unslop/SKILL.md`
-- `technical-writing-ja`：英語で書くときの `../technical-writing/SKILL.md`
+英語版が必要なら、お手元の PC で本家から入れる。
 
-日本語の文章を書く分には、3つだけで足りる。英語版が必要になったら `kai-plugins` から
-`pstack` を入れるか、同じやり方でコピーする。
-`technical-writing` は pstack の `docs/harness/claude-code.md` も参照する点に注意。
+```sh
+claude plugin marketplace add cursor/plugins
+claude plugin install pstack@cursor-plugins
+```

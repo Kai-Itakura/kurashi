@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # 日本語の技術文書
 
-[`/technical-writing`](../technical-writing/SKILL.md) の日本語版。疲れたエンジニアが一度読んで分かる文章を目指す。
+公式 pstack の `/pstack:technical-writing` の日本語版。疲れたエンジニアが一度読んで分かる文章を目指す。
 
 - 働いていない語はすべて削る。
 - 短く、普段使う言葉を選ぶ。「活用する」ではなく「使う」と書く。
@@ -68,4 +68,4 @@ disable-model-invocation: false
 - PR 説明とコミットメッセージも文章として扱う。Diátaxis 以外のすべてのルールが当てはまる。PR の本文は、レビュアーが 1 分以内に読める報告にする。ログ、SHA の一覧、計測値の表は貼らず、リンクにする。
 - 製品の UI 文言はドキュメントではない。製品の文言ガイドに従う。
 - コード片は実際のパスで書く。件数やツリー構造の記述は、その変更を取り込む時点で正しくし、再生成するコマンドを添える。
-- コミットメッセージや PR タイトルの言語は、リポジトリの慣習に従う。英語なら [`/technical-writing`](../technical-writing/SKILL.md) を使う。
+- コミットメッセージや PR タイトルの言語は、リポジトリの慣習に従う。英語なら `/pstack:technical-writing` を使う。
